@@ -125,4 +125,5 @@ public class Product {
                 ", categories=" + categories +
                 '}';
     }
+
 }

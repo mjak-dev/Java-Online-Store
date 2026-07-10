@@ -6,11 +6,16 @@ import com.models.Cart;
 import com.models.Product;
 import com.models.User;
 import com.models.UserAuthentication;
+import com.mysql.cj.jdbc.Driver;
 import com.screens.CartScreen;
 import com.screens.FavoriteScreen;
 import com.screens.SearchScreen;
 import com.screens.ShoppingScreen;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.*;
 
 public class Main {
@@ -20,6 +25,7 @@ public class Main {
     private UserAuthentication loginAuthentication;
 
     public static void main(String[] args) {
+        /*
         Main main = new Main();
         Scanner scanner = new Scanner(System.in); //for get input from user
         UserDatabase userDatabase = new UserDatabase(); // communication with user table in database
@@ -97,9 +103,23 @@ public class Main {
                 FavoriteScreen.main(args);
                 break;
         }
+         */
 
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3406/online_store","root","toor");
+
+            String sql = "";
+
+
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
 
     }
+
 
     private boolean isRegexCorrect(String inputValue, String regex) {
         return inputValue.matches(regex);

@@ -78,7 +78,7 @@ DROP TABLE IF EXISTS `product`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `product` (
-  `id` int NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT ,
   `name` varchar(45) NOT NULL,
   `product_code` int NOT NULL,
   `price` decimal(2,0) NOT NULL,
